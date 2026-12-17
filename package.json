@@ -1,6 +1,6 @@
 {
   "name": "diff",
-  "version": "8.0.4",
+  "version": "8.0.5-backpatch-00001",
   "description": "A JavaScript text diff implementation.",
   "keywords": [
     "diff",
