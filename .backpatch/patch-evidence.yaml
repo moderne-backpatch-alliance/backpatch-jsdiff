@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 8.0.5-backpatch-00001
+baseline: v8.0.4+backpatch.baseline
+fixes:
+  - cve: CVE-2026-147505
+    upstream_fix_url: https://github.com/kpdecker/jsdiff/commit/a2919b09726117d5a69bb9151704ad02f6e637d1
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-147505
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jsdiff/commit/b784a74e7c7e
+    basis: backport
+    artifacts:
+      - diff
+    note: "New in this release; upstream's fix on its default branch, in no release yet. applyPatches goes through the files of a patch in a loop, so a patch with thousands of files no longer exhausts the call stack when the callbacks are synchronous."
+tests:
+  commit: b784a74e7c7ecc9d2fb8ea777b224b98dfa62952
+  command: tsc, rollup, uglify-js, npm pack --ignore-scripts, then mocha in the tested tree with the packed files laid over
+  runtime: Node.js v22.16.0, macOS 27.2 arm64
+  report: diff-8.0.5-backpatch-00001-tests.zip
+  report_sha256: 9fa4251e7a1e6d426a8c360f821e59c85198f37a53db8a24ab243a92adf965b9
+  result: pass
+  note: "upstream's mocha suite on the tested tree with the packed files laid over at the tested commit: 256 tests, 256 passed, 0 failed, 0 skipped. Dependencies are the tag's yarn.lock, installed with Yarn 4.12.0 without install scripts. The CVE tests (test/patch/apply.js), with this release's production lines reverted at the tested commit: 63 tests, 62 passed, 1 failed, 0 skipped; with them: 63 tests, 63 passed, 0 failed, 0 skipped. Built with tsc (libesm/ and libcjs/), rollup and uglify-js (dist/), npm pack --ignore-scripts in a directory named diff, 129 of npmjs's 136 files for 8.0.4 are identical; the rest are dist/diff.js, dist/diff.min.js, libcjs/patch/apply.d.ts.map, libcjs/patch/apply.js, libesm/patch/apply.d.ts.map, libesm/patch/apply.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
